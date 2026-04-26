@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proton Loan Calculator - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="proton-logo.png" alt="Proton Logo" class="login-logo" />
+      <img src="regal-logo.png" alt="Regal Motors Logo" class="login-logo" />
+    </div>
+
+    <h1>Agent Login</h1>
+    <p class="login-subtitle">Proton Loan Calculator</p>
+
+    <div class="login-field">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Masukkan email" />
+    </div>
+
+    <div class="login-field">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Masukkan password" />
+    </div>
+
+    <button class="login-btn" onclick="login()">Login</button>
+    <p id="loginMsg" class="login-msg"></p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proton Loan Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dashboard-body">
+
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-calculator" viewBox="0 0 24 24">
+      <rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <rect x="8" y="5.5" width="8" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <circle cx="9" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle>
+      <circle cx="9" cy="15.5" r="1"></circle><circle cx="12" cy="15.5" r="1"></circle><circle cx="15" cy="15.5" r="1"></circle>
+      <circle cx="9" cy="19" r="1"></circle><circle cx="12" cy="19" r="1"></circle><circle cx="15" cy="19" r="1"></circle>
+    </symbol>
+
+    <symbol id="i-camera" viewBox="0 0 24 24">
+      <path d="M4 7.5h3l1.4-2h7.2l1.4 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+      <circle cx="12" cy="13.5" r="4" fill="none" stroke="currentColor" stroke-width="2"></circle>
+    </symbol>
+
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+      <path d="M8.2 10.9 15.8 6.1M8.2 13.1l7.6 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </symbol>
+
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </symbol>
+
+    <symbol id="i-bulb" viewBox="0 0 24 24">
+      <path d="M9 18h6M10 21h4M8.8 14.8A6.5 6.5 0 1 1 15.2 14.8C14.4 15.5 14 16.3 14 17.2V18h-4v-.8c0-.9-.4-1.7-1.2-2.4Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </symbol>
+
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 0 0 15.4 6.4M21 12A9 9 0 0 0 5.6 5.6" fill="none" stroke="currentColor" stroke-width="2"></path>
+      <path d="M3 4v5h5M21 20v-5h-5" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </symbol>
+
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <path d="M8 11V8a4 4 0 1 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </symbol>
+
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M20 11.5a8 8 0 0 1-11.8 7l-4.2 1.2 1.3-4A8 8 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand-left">
+      <img src="proton-logo.png" alt="Proton Logo" class="top-logo" />
+      <img src="regal-logo.png" alt="Regal Motors Logo" class="top-logo" />
+    </div>
+
+    <div class="title-center">
+      <h1>Proton Loan Calculator</h1>
+      <p>Kira ansuran bulanan dengan mudah & pantas</p>
+    </div>
+
+    <div class="agent-top-right">
+      <img src="farra.jpg" alt="FARRA" class="agent-photo-top" />
+      <div class="agent-meta">
+        <strong>FARRA</strong>
+        <span>Proton Sales Advisor</span>
+        <div class="phone-row">
+          <svg class="icon icon-phone"><use href="#i-whatsapp"></use></svg>
+          <span>019-969 8669</span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <section class="left-panel">
+      <h2 class="panel-title">1. Pilih Model Proton</h2>
+      <div id="modelGrid" class="model-grid"></div>
+
+      <div class="form-grid top-fields">
+        <div class="field">
+          <label for="variantSelect">Pilih Varian</label>
+          <select id="variantSelect"></select>
+        </div>
+        <div class="field">
+          <label for="carPriceInput">Harga Kereta (RM)</label>
+          <input id="carPriceInput" type="text" readonly />
+        </div>
+      </div>
+
+      <h2 class="panel-title section-gap">2. Maklumat Pembiayaan</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="loanCarPrice">Harga Kereta (RM)</label>
+          <div class="input-with-icon">
+            <input id="loanCarPrice" type="text" readonly />
+            <span class="field-icon"><svg class="icon icon-sm"><use href="#i-lock"></use></svg></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="downPayment">Down Payment (RM)</label>
+          <input id="downPayment" type="text" value="10000" />
+        </div>
+
+        <div class="field">
+          <label for="interestRate">Kadar Faedah (%)</label>
+          <input id="interestRate" type="number" step="0.01" value="2.60" />
+        </div>
+
+        <div class="field">
+          <label for="loanYearsSelect">Tempoh Loan (Tahun)</label>
+          <select id="loanYearsSelect">
+            <option value="5">5 Tahun</option>
+            <option value="7">7 Tahun</option>
+            <option value="9" selected>9 Tahun</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-box">
+        <div class="quick-box-top">
+          <strong>Quick DP</strong>
+          <span>Peratus dari harga kereta</span>
+        </div>
+        <div class="quick-buttons five">
+          <button type="button" class="dp-btn active" data-dp="0">0%</button>
+          <button type="button" class="dp-btn" data-dp="10">10%</button>
+          <button type="button" class="dp-btn" data-dp="15">15%</button>
+          <button type="button" class="dp-btn" data-dp="20">20%</button>
+          <button type="button" class="dp-btn" data-dp="25">25%</button>
+        </div>
+      </div>
+
+      <div class="quick-box">
+        <div class="quick-box-top">
+          <strong>Quick Tempoh</strong>
+          <span>Tahun</span>
+        </div>
+        <div class="quick-buttons three">
+          <button type="button" class="year-btn" data-year="5">5 Thn</button>
+          <button type="button" class="year-btn" data-year="7">7 Thn</button>
+          <button type="button" class="year-btn active" data-year="9">9 Thn</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="primary-btn" onclick="calculateLoan()">
+          <svg class="icon icon-btn"><use href="#i-calculator"></use></svg>
+          <span>Kira Ansuran</span>
+        </button>
+        <button class="secondary-btn" onclick="resetCalculator()">
+          <svg class="icon icon-btn"><use href="#i-reset"></use></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <p class="small-note">* Kadar faedah adalah anggaran dan tertakluk kepada terma & syarat bank.</p>
+    </section>
+
+    <section class="right-panel">
+      <div class="hero-card">
+        <img id="heroCarImage" src="x50.png" alt="Proton Car" />
+      </div>
+
+      <div class="result-wrap">
+        <h2 class="panel-title dark">3. Keputusan Kiraan</h2>
+
+        <div class="big-result">
+          <div class="result-left">
+            <div class="calc-circle">
+              <svg class="icon icon-xl"><use href="#i-calculator"></use></svg>
+            </div>
+            <div>
+              <h3>Ansuran Bulanan</h3>
+              <p>(Bayaran setiap bulan)</p>
+            </div>
+          </div>
+
+          <div class="result-right">
+            <strong id="monthlyResult">RM 0</strong>
+            <span>/bulan</span>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <h3>Ringkasan Pilihan Anda</h3>
+          <div class="summary-grid">
+            <div class="summary-item"><span>Model</span><span>:</span><strong id="summaryModel"></strong></div>
+            <div class="summary-item"><span>Down Payment</span><span>:</span><strong id="summaryDP"></strong></div>
+            <div class="summary-item"><span>Varian</span><span>:</span><strong id="summaryVariant"></strong></div>
+            <div class="summary-item"><span>Kadar Faedah</span><span>:</span><strong id="summaryRate"></strong></div>
+            <div class="summary-item"><span>Harga Kereta</span><span>:</span><strong id="summaryPrice"></strong></div>
+            <div class="summary-item"><span>Tempoh Loan</span><span>:</span><strong id="summaryYears"></strong></div>
+          </div>
+        </div>
+
+        <div class="utility-grid-new">
+          <div class="mini-card" onclick="takeScreenshot()">
+            <div class="utility-icon">
+              <svg class="icon icon-md"><use href="#i-camera"></use></svg>
+            </div>
+            <div><strong>Screenshot</strong><span>Simpan keputusan</span></div>
+        </div>
+
+          <a class="mini-card wa-link" href="#" target="_blank">
+            <div class="utility-icon"><svg class="icon icon-md"><use href="#i-share"></use></svg></div>
+            <div><strong>Share</strong><span>Kongsi keputusan</span></div>
+          </a>
+
+          <div class="mini-card">
+            <div class="utility-icon"><svg class="icon icon-md"><use href="#i-bolt"></use></svg></div>
+            <div><strong>Kiraan Pantas</strong><span>Dapatkan anggaran ansuran</span></div>
+          </div>
+
+          <div class="mini-card">
+            <div class="utility-icon"><svg class="icon icon-md"><use href="#i-bulb"></use></svg></div>
+            <div><strong>Bantu Buat Keputusan</strong><span>Bandingkan pakej loan</span></div>
+          </div>
+
+          <div class="qr-box qr-tall">
+            <h4>IMBAS UNTUK CHAT!</h4>
+            <img src="qr-wa.jpg" alt="WhatsApp QR Code" />
+            <strong>Farra SA Proton</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
